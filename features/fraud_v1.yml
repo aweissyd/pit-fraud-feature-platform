@@ -1,0 +1,27 @@
+# Feature set fraud_v1: ONE definition, compiled to the online aggregator and the offline SQL.
+#
+# Point-in-time contract, identical in both compilers. A decision on transaction d is made when
+# d arrives. An event e contributes to d's features iff
+#   e.entity == d.entity  and  d.event_ts - window <= e.event_ts < d.event_ts  and  e arrived before d
+# where "arrived before" is the arrival sequence (txn_id, a Kafka offset in production), not a
+# timestamp, so ties cannot be broken differently by the two compilers. With a late-event
+# policy, e must also satisfy e.arrival_ts - e.event_ts <= max_lateness_s.
+# Label features count chargebacks with known_ts in (D - window, D], D = d.arrival_ts: never a label the
+# business did not have yet.
+
+name: fraud_v1
+late_event_policy:
+  max_lateness_s: null        # null = late events are kept and count for later decisions
+
+features:
+  - {name: card_txn_count_1h,      entity: card_id,     agg: count,          window: 3600}
+  - {name: card_txn_count_24h,     entity: card_id,     agg: count,          window: 86400}
+  - {name: card_amount_sum_24h,    entity: card_id,     agg: sum,            window: 86400,   column: amount}
+  - {name: card_amount_avg_30d,    entity: card_id,     agg: avg,            window: 2592000, column: amount}
+  - {name: card_distinct_merchants_24h, entity: card_id, agg: count_distinct, window: 86400, column: merchant_id}
+  - {name: card_distinct_devices_7d,    entity: card_id, agg: count_distinct, window: 604800, column: device_id}
+  - {name: card_small_txn_count_1h, entity: card_id,    agg: count,          window: 3600, where: "amount < 5"}
+  - {name: card_secs_since_last,   entity: card_id,     agg: secs_since_last, window: 2592000}
+  - {name: device_card_count_7d,   entity: device_id,   agg: count_distinct, window: 604800, column: card_id}
+  - {name: merchant_txn_count_24h, entity: merchant_id, agg: count,          window: 86400}
+  - {name: merchant_chargebacks_30d, entity: merchant_id, agg: label_count,  window: 2592000}
