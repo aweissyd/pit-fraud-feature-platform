@@ -1,0 +1,172 @@
+{
+  "dataset": {
+    "transactions": 432682,
+    "fraud": 1007,
+    "fraud_rate": 0.00233,
+    "chargebacks": 906,
+    "late_arrivals_gt_1h": 0.0731,
+    "patterns": {
+      "merchant_compromise": 463,
+      "ato": 303,
+      "card_testing": 217,
+      "cash_out": 24
+    }
+  },
+  "online": {
+    "decisions": 432682,
+    "seconds": 18.7,
+    "decisions_per_s": 23131,
+    "latency_us_p50": 36.3,
+    "latency_us_p99": 115.6
+  },
+  "offline_build_seconds": {
+    "pit": 5.3,
+    "naive": 4.4
+  },
+  "skew_vs_served": {
+    "pit": {
+      "card_txn_count_1h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_txn_count_24h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_amount_sum_24h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_amount_avg_30d": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_distinct_merchants_24h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_distinct_devices_7d": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_small_txn_count_1h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "card_secs_since_last": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "device_card_count_7d": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "merchant_txn_count_24h": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      },
+      "merchant_chargebacks_30d": {
+        "rows_differ": 0.0,
+        "mean_rel_diff_when_differ": 0.0
+      }
+    },
+    "naive": {
+      "card_txn_count_1h": {
+        "rows_differ": 0.00358,
+        "mean_rel_diff_when_differ": 0.9738
+      },
+      "card_txn_count_24h": {
+        "rows_differ": 0.04244,
+        "mean_rel_diff_when_differ": 0.8828
+      },
+      "card_amount_sum_24h": {
+        "rows_differ": 0.04244,
+        "mean_rel_diff_when_differ": 15.0492
+      },
+      "card_amount_avg_30d": {
+        "rows_differ": 0.04398,
+        "mean_rel_diff_when_differ": 0.0226
+      },
+      "card_distinct_merchants_24h": {
+        "rows_differ": 0.04005,
+        "mean_rel_diff_when_differ": 0.8775
+      },
+      "card_distinct_devices_7d": {
+        "rows_differ": 0.0003,
+        "mean_rel_diff_when_differ": 1.0
+      },
+      "card_small_txn_count_1h": {
+        "rows_differ": 0.00014,
+        "mean_rel_diff_when_differ": 0.6218
+      },
+      "card_secs_since_last": {
+        "rows_differ": 0.0305,
+        "mean_rel_diff_when_differ": 261.687
+      },
+      "device_card_count_7d": {
+        "rows_differ": 0.0003,
+        "mean_rel_diff_when_differ": 1.0
+      },
+      "merchant_txn_count_24h": {
+        "rows_differ": 0.04464,
+        "mean_rel_diff_when_differ": 0.6352
+      },
+      "merchant_chargebacks_30d": {
+        "rows_differ": 0.21229,
+        "mean_rel_diff_when_differ": 1.6038
+      }
+    }
+  },
+  "pit_equals_served_all_features": true,
+  "models": {
+    "trained_on_naive": {
+      "offline_eval": {
+        "roc_auc": 0.9882,
+        "pr_auc": 0.4571,
+        "recall_at_0.5%_alerts": 0.5603,
+        "precision_at_0.5%_alerts": 0.2899
+      },
+      "online_eval": {
+        "roc_auc": 0.714,
+        "pr_auc": 0.3398,
+        "recall_at_0.5%_alerts": 0.3485,
+        "precision_at_0.5%_alerts": 0.1803
+      },
+      "offline_minus_online_roc_auc": 0.2742,
+      "offline_minus_online_pr_auc": 0.1173
+    },
+    "trained_on_pit": {
+      "offline_eval": {
+        "roc_auc": 0.7084,
+        "pr_auc": 0.3465,
+        "recall_at_0.5%_alerts": 0.3512,
+        "precision_at_0.5%_alerts": 0.1817
+      },
+      "online_eval": {
+        "roc_auc": 0.7084,
+        "pr_auc": 0.3465,
+        "recall_at_0.5%_alerts": 0.3512,
+        "precision_at_0.5%_alerts": 0.1817
+      },
+      "offline_minus_online_roc_auc": 0.0,
+      "offline_minus_online_pr_auc": 0.0
+    }
+  },
+  "late_event_policy": {
+    "max_lateness_s": 21600,
+    "pit_with_same_policy_equals_served": true,
+    "skew_if_offline_forgets_policy": {
+      "card_txn_count_1h": 0.00025,
+      "card_txn_count_24h": 0.02378,
+      "card_amount_sum_24h": 0.02378,
+      "card_amount_avg_30d": 0.3898,
+      "card_distinct_merchants_24h": 0.02332,
+      "card_distinct_devices_7d": 0.00055,
+      "card_small_txn_count_1h": 1e-05,
+      "card_secs_since_last": 0.03115,
+      "device_card_count_7d": 0.00055,
+      "merchant_txn_count_24h": 0.06549
+    }
+  },
+  "bench_seconds": 56.5
+}

@@ -1,0 +1,11 @@
+{
+  "messages": 54092,
+  "consumed": 54092,
+  "partitions": 1,
+  "produce_msgs_per_s": 100094,
+  "consume_and_serve_msgs_per_s": 16725,
+  "feature_latency_us_p50": 27.8,
+  "feature_latency_us_p99": 54.0,
+  "backlog_drain_seconds": 3.2,
+  "served_equals_offline_pit": true
+}
