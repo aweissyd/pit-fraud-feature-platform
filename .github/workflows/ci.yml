@@ -1,0 +1,35 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --frozen --all-extras
+      - run: uv run poe lint
+      - name: online == offline on 120 random streams + at scale
+        run: uv run poe test-all
+
+  leakage-gate:
+    # any change to a compiler must keep offline training features identical to what was served
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --frozen
+      - run: uv run pitfeat bench --cards 1000 --out gate.json
+      - run: |
+          uv run python - <<'PY'
+          import json
+          r = json.load(open("gate.json"))
+          assert r["pit_equals_served_all_features"], "offline PIT features drifted from served features"
+          gap = r["models"]["trained_on_pit"]["offline_minus_online_roc_auc"]
+          assert abs(gap) < 1e-9, gap
+          assert r["late_event_policy"]["pit_with_same_policy_equals_served"]
+          print("leakage gate ok")
+          PY
